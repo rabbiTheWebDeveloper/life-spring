@@ -30,16 +30,17 @@ const LoggedInLayout = ({ children, redirectUrl = "/login" }: Props & ChildrenPr
 	}, [loading, router, user, redirectUrl]);
 
 	return (
-		<div className="flex items-center h-screen">
+		<div className="flex h-screen overflow-hidden">
 			{loading ? (
-				<div className="w-[230px] h-full bg-primary-900 flex flex-col animate-pulse">
-					<div className="mt-14 mx-4 mb-4">
-						<div className="h-12 bg-gray-700 rounded w-full mb-6"></div>
+				<div className="w-[260px] h-full flex-shrink-0 bg-gradient-to-b from-[#09250f] via-[#0d3415] to-[#08200d] border-r border-emerald-900/40 flex flex-col p-4 animate-pulse">
+					<div className="mt-4 mb-6">
+						<div className="h-10 bg-white/10 rounded-xl w-3/4 mb-6"></div>
+						<div className="h-9 bg-white/10 rounded-xl w-full mb-6"></div>
 						<div className="space-y-3">
-							{Array.from({ length: 8 }).map((_, i) => (
-								<div key={i} className="flex items-center gap-3">
-									<div className="h-8 w-8 bg-gray-700 rounded"></div>
-									<div className="h-4 bg-gray-700 rounded flex-1"></div>
+							{Array.from({ length: 7 }).map((_, i) => (
+								<div key={i} className="flex items-center gap-3 p-2 rounded-xl bg-white/[0.05]">
+									<div className="h-6 w-6 bg-white/10 rounded-lg"></div>
+									<div className="h-3 bg-white/10 rounded flex-1"></div>
 								</div>
 							))}
 						</div>
@@ -48,7 +49,7 @@ const LoggedInLayout = ({ children, redirectUrl = "/login" }: Props & ChildrenPr
 			) : (
 				<Sidebar user={user} />
 			)}
-			<div className="flex flex-col w-full h-full">
+			<div className="flex flex-col flex-1 min-w-0 h-full">
 				<header>
 					{loading ? (
 						<div className="bg-white border-b h-14 flex items-center justify-between px-4 animate-pulse">
